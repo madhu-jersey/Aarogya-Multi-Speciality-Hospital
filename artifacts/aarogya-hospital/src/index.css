@@ -1969,11 +1969,6 @@ h2 .heading-word--stacked .heading-word-image { display: block; height: 1.7em; m
   background: linear-gradient(135deg, rgba(168, 25, 95, .05), transparent 60%); transition: opacity 300ms ease;
 }
 .department-card:hover:after { opacity: 1; }
-
-/* Department page side cards get a quiet top accent. */
-.department-offers, .department-hours, .specialist-card { position: relative; overflow: hidden; }
-.department-offers:before, .specialist-card:before {
-  content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--magenta), #E07AAE 60%, transparent);
 }
 
 /* Call band: depth and a soft glow. */
