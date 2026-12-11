@@ -202,10 +202,12 @@ export function OurStory() {
 }
 
 // Department page for each item in the service cards, by card and item position.
-const SERVICE_LINKS: (string | undefined)[][] = [
-  ['general-medicine', 'pulmonology', 'rheumatology', 'oncology', 'urology', 'general-laparoscopic-surgery', 'neurosurgery', 'emergency-care', 'emergency-care'],
-  [],
-  [],
+// Where each item in the three service cards leads (same order as the card lists in translations.ts).
+const OBG = '/services/obstetrics-gynaecology';
+const SERVICE_LINKS: string[][] = [
+  ['general-medicine', 'pulmonology', 'rheumatology', 'oncology', 'urology', 'general-laparoscopic-surgery', 'neurosurgery', 'emergency-care', 'emergency-care'].map((slug) => `/services/${slug}`),
+  [OBG, OBG, OBG, OBG, OBG, OBG, OBG, OBG, OBG],
+  ['/services/general-laparoscopic-surgery', '/services/general-medicine', '/services/pulmonology', '/services/general-laparoscopic-surgery', '/services/emergency-care', '/doctors', '/services/emergency-care'],
 ];
 
 export function Services() {
@@ -234,8 +236,8 @@ export function Services() {
               <h3>{card.title}</h3>
               <ul className="service-list">
                 {card.services.map((service, index) => {
-                  const slug = SERVICE_LINKS[cardIndex]?.[index];
-                  return <li key={index}><Check className="icon" />{slug ? <Link className="service-link" href={`/services/${slug}`}>{service}</Link> : service}</li>;
+                  const href = SERVICE_LINKS[cardIndex]?.[index];
+                  return <li key={index}><Check className="icon" />{href ? <Link className="service-link" href={href}>{service}</Link> : service}</li>;
                 })}
               </ul>
               {cardIndex === 1 && <Link className="service-card-more" href="/services/obstetrics-gynaecology">{t.pages.viewDepartment}<Icon name="arrow" /></Link>}
