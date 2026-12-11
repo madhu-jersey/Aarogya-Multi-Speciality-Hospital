@@ -92,14 +92,14 @@ function TitleText({ title }: { title: [string, string, string] }) {
   return <>{title[0]}<em>{title[1]}</em>{title[2]}</>;
 }
 
-// Pixel size of each AAROGYA-style heading word image at 1200px wide; two words stack on two lines.
+// Pixel size of each AAROGYA-style heading word image at 1200px wide; all sit on one line.
 const HEADING_IMAGE_SIZES: Record<string, { width: number; height: number; lines: number }> = {
   services: { width: 1200, height: 253, lines: 1 },
   doctors: { width: 1200, height: 286, lines: 1 },
   say: { width: 1200, height: 528, lines: 1 },
   asked: { width: 1200, height: 392, lines: 1 },
-  'you-need-us': { width: 1200, height: 508, lines: 2 },
-  'complete-care': { width: 1200, height: 480, lines: 2 },
+  'you-need-us': { width: 1200, height: 167, lines: 1 },
+  'complete-care': { width: 1200, height: 143, lines: 1 },
 };
 
 export function About() {
