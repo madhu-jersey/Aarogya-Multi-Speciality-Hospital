@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { Check, Clock3 } from 'lucide-react';
+import { Ambulance, Baby, Bone, Brain, Check, Clock3, Droplets, Ribbon, Scissors, Stethoscope, Wind, type LucideIcon } from 'lucide-react';
 import { Link } from 'wouter';
 import { DIRECTIONS, Icon, PHONE, TEL } from './common';
 import { PageHeadingContext, Reveal, revealWhenLoaded, TitleText } from './Sections';
@@ -7,6 +7,23 @@ import { DEPARTMENTS, type Department } from '@/lib/departments';
 import { DOCTORS } from '@/lib/hospital';
 import { useLanguage } from '@/lib/i18n';
 import { breadcrumbTrail, type PageRoute } from '@/lib/routes';
+
+const DEPARTMENT_ICONS: Record<string, LucideIcon> = {
+  'emergency-care': Ambulance,
+  'general-medicine': Stethoscope,
+  pulmonology: Wind,
+  'general-laparoscopic-surgery': Scissors,
+  urology: Droplets,
+  'obstetrics-gynaecology': Baby,
+  neurosurgery: Brain,
+  oncology: Ribbon,
+  rheumatology: Bone,
+};
+
+function DepartmentIcon({ slug, className = 'department-icon' }: { slug: string; className?: string }) {
+  const Glyph = DEPARTMENT_ICONS[slug] ?? Stethoscope;
+  return <span className={className} aria-hidden="true"><Glyph /></span>;
+}
 
 export function Breadcrumbs({ route }: { route: PageRoute }) {
   const { t, lang } = useLanguage();
@@ -57,6 +74,7 @@ export function DepartmentsGrid({ exclude }: { exclude?: string }) {
         <div className="departments-grid">
           {list.map((department) => (
             <Link className="department-card reveal" key={department.slug} href={`/services/${department.slug}`}>
+              <DepartmentIcon slug={department.slug} />
               <strong>{department[lang].name}</strong>
               <span>{department[lang].offers.slice(0, 3).join(' · ')}</span>
               <span className="department-card-more">{t.pages.viewDepartment}<Icon name="arrow" /></span>
@@ -128,7 +146,7 @@ export function DepartmentPage({ department, route }: { department: Department; 
       <Breadcrumbs route={route} />
       <section className="section department-section">
         <div className="container">
-          <Reveal><p className="section-label">{text.name}</p></Reveal>
+          <Reveal><p className="section-label department-eyebrow"><DepartmentIcon slug={department.slug} className="department-icon department-icon--hero" />{text.name}</p></Reveal>
           <Reveal><h1 className="department-title">{text.h1}</h1></Reveal>
           <Reveal><p className="department-lead">{text.lead}</p></Reveal>
           <div className="department-layout">

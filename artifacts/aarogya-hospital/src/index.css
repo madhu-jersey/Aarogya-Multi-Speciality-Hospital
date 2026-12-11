@@ -1910,3 +1910,110 @@ h2 .heading-word--stacked .heading-word-image { display: block; height: 1.7em; m
   .footer-grid--pages > :first-child, .footer-grid--pages > .footer-connect { grid-column: 1 / -1; }
   .footer-grid--pages .footer-nav { display: flex; flex-direction: column; gap: 10px; }
 }
+
+/* ==========================================================================
+   Premium inner pages: header band, breadcrumb pill, icon cards, page fade.
+   ========================================================================== */
+
+/* Each new page settles in gently. */
+@keyframes pageEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page:not(.page--home) { animation: pageEnter 520ms var(--ease-soft) backwards; }
+
+/* A soft blush band behind the breadcrumb and page title, fading into the page. */
+.page:not(.page--home) { position: relative; }
+.page:not(.page--home):before {
+  content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 560px; pointer-events: none;
+  background:
+    radial-gradient(420px 260px at 92% 0%, rgba(198, 74, 134, .16), transparent 70%),
+    radial-gradient(360px 240px at 0% 30%, rgba(14, 124, 123, .08), transparent 70%),
+    linear-gradient(180deg, #F7E4EE 0%, #FBF3F7 100%);
+}
+.page:not(.page--home) > .section:nth-child(2) { background: transparent; }
+
+/* Breadcrumb: a small frosted pill. */
+.breadcrumb ol {
+  display: inline-flex; padding: 7px 14px; border: 1px solid rgba(168, 25, 95, .12); border-radius: 999px;
+  background: rgba(255, 255, 255, .72); box-shadow: 0 6px 18px rgba(58, 31, 46, .06);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* Page title block: an accent line under the title area. */
+.page:not(.page--home) > .section:nth-child(2) .section-label { display: inline-flex; align-items: center; gap: 10px; }
+.page:not(.page--home) > .section:nth-child(2) .section-label:before {
+  content: ''; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--magenta), #E07AAE);
+}
+.page:not(.page--home) > .section:nth-child(2) .section-label.department-eyebrow:before { display: none; }
+.page:not(.page--home) > .section:nth-child(2) h1:after {
+  content: ''; display: block; width: 64px; height: 3px; margin-top: 18px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--magenta), rgba(168, 25, 95, 0));
+}
+
+/* Department icons. */
+.department-icon {
+  display: inline-grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px; color: #fff;
+  background: linear-gradient(145deg, #C2347A 0%, var(--magenta) 55%, #7C0B41 100%);
+  box-shadow: 0 8px 18px rgba(168, 25, 95, .24), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.department-icon svg { width: 22px; height: 22px; stroke-width: 1.9; }
+.department-icon--hero { width: 36px; height: 36px; border-radius: 12px; }
+.department-icon--hero svg { width: 18px; height: 18px; }
+.department-eyebrow { display: inline-flex; align-items: center; gap: 12px; }
+
+/* Department cards: icon, name, what it covers, and a clear way in. */
+.department-card { position: relative; background: #fff; }
+.department-card .department-icon { margin-bottom: 6px; }
+.department-card:after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: linear-gradient(135deg, rgba(168, 25, 95, .05), transparent 60%); transition: opacity 300ms ease;
+}
+.department-card:hover:after { opacity: 1; }
+
+/* Department page side cards get a quiet top accent. */
+.department-offers, .department-hours, .specialist-card { position: relative; overflow: hidden; }
+.department-offers:before, .specialist-card:before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--magenta), #E07AAE 60%, transparent);
+}
+
+/* Call band: depth and a soft glow. */
+.call-band-inner { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(150deg, #0F6463 0%, var(--teal-dark) 55%, #083A39 100%); }
+.call-band-inner:before {
+  content: ''; position: absolute; z-index: -1; width: 320px; height: 320px; right: -120px; top: -160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 74, 134, .35), transparent 70%);
+}
+.call-band-inner:after {
+  content: ''; position: absolute; z-index: -1; width: 240px; height: 240px; left: -110px; bottom: -150px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+
+@media (max-width: 767px) {
+  .page:not(.page--home):before { height: 460px; }
+  .breadcrumb-bar { padding-top: 18px; }
+  .breadcrumb ol { padding: 6px 12px; font-size: 12px; }
+  .page:not(.page--home) > .section:nth-child(2) { padding-top: 26px; }
+  .page:not(.page--home) > .section:nth-child(2) h1:after { width: 52px; margin-top: 14px; }
+
+  /* Cards read as a tidy list on phones: icon left, text right, arrow tucked in. */
+  .department-card {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; align-items: start;
+    padding: 16px 16px 16px 16px; border-radius: 18px;
+  }
+  .department-card .department-icon { grid-row: span 3; margin: 0; }
+  .department-card strong { font-size: 16.5px; padding-right: 4px; }
+  .department-card span:not(.department-icon) { font-size: 13.5px; line-height: 1.5; }
+  .department-card .department-card-more { padding-top: 4px; font-size: 13.5px; }
+
+  .department-lead { font-size: 16px; line-height: 1.65; }
+  .department-offers h2, .department-hours h2 { font-size: 19px; }
+  .department-offers .service-list li { font-size: 15px; }
+
+  .call-band-inner { padding: 26px 20px 22px; }
+  .call-band h2 { font-size: 22px; line-height: 1.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page:not(.page--home) { animation: none; }
+}
+
+.department-card .department-icon { color: #fff; font-size: 0; line-height: 0; }
