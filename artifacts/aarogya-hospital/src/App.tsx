@@ -6,7 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { Hero } from './components/Hero';
-import { Header, MobileActionBar } from './components/common';
+import { Header, MobileActionBar, EmergencyBar } from './components/common';
 import { About, Doctors, FAQ, HospitalGallery, OurStory, Reviews, Services, Visit, WhyChooseUs } from './components/Sections';
 import { CallBand, DepartmentPage, DepartmentsGrid, PageLayout } from './components/Pages';
 import { findDepartment } from './lib/departments';
@@ -128,6 +128,7 @@ function App() {
                 <Route path={route.path} key={route.path}>
                   <>
                     <div className="top-progress" aria-hidden="true" />
+                    <EmergencyBar />
                     <Header />
                     <main className={`page page--${route.kind}`}>
                       <PageContent route={route} />

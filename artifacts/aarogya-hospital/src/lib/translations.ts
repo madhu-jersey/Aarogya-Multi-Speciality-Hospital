@@ -207,6 +207,14 @@ const en = {
     call: 'Call now',
     directions: 'Directions',
   },
+  emergencyBar: {
+    label: 'Emergency',
+    text: '24/7 Emergency & Ambulance',
+    short: '24/7 Emergency',
+    call: 'Call',
+    callAria: (phone: string) => `Call the 24/7 emergency line, ${phone}`,
+    menu: 'Emergency 24/7',
+  },
   instagram: {
     follow: 'Follow us on Instagram',
     blurb: 'Hospital updates, health tips, and news from our team.',
@@ -475,6 +483,14 @@ const te: Dictionary = {
     label: 'త్వరిత చర్యలు',
     call: 'కాల్ చేయండి',
     directions: 'దారి',
+  },
+  emergencyBar: {
+    label: 'అత్యవసర సేవలు',
+    text: '24/7 అత్యవసర సేవలు & అంబులెన్స్',
+    short: '24/7 అత్యవసర సేవలు',
+    call: 'కాల్ చేయండి',
+    callAria: (phone: string) => `24/7 అత్యవసర నంబర్‌కు కాల్ చేయండి, ${phone}`,
+    menu: 'అత్యవసర సేవలు 24/7',
   },
   instagram: {
     follow: 'ఇన్‌స్టాగ్రామ్‌లో మమ్మల్ని ఫాలో అవ్వండి',

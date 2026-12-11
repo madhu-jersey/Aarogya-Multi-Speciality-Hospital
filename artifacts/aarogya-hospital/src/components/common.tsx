@@ -58,6 +58,27 @@ export function magneticPointerLeave(event: ReactPointerEvent<HTMLAnchorElement>
   event.currentTarget.style.setProperty('--magnet-y', '0px');
 }
 
+// A slim red bar above the header on every page: 24/7 emergency, one tap to call or read more.
+export function EmergencyBar() {
+  const { t } = useLanguage();
+  return (
+    <div className="emergency-bar" role="region" aria-label={t.emergencyBar.label}>
+      <div className="container emergency-bar-inner">
+        <Link className="emergency-bar-link" href="/services/emergency-care">
+          <span className="emergency-pulse" aria-hidden="true" />
+          <span className="emergency-bar-text">{t.emergencyBar.text}</span>
+          <span className="emergency-bar-short">{t.emergencyBar.short}</span>
+        </Link>
+        <a className="emergency-bar-call" href={TEL} aria-label={t.emergencyBar.callAria(PHONE)}>
+          <Icon name="phone" />
+          <span className="emergency-bar-call-label">{t.emergencyBar.call}</span>
+          <strong>{PHONE}</strong>
+        </a>
+      </div>
+    </div>
+  );
+}
+
 // Phones only: Call and Directions in thumb reach once the hero's own buttons have scrolled away.
 export function MobileActionBar() {
   const { t } = useLanguage();
@@ -150,6 +171,9 @@ export function Header() {
         </button>
       </div>
       <nav className={`mobile-panel ${menuOpen ? 'open' : ''}`} aria-label={t.header.mobileNav}>
+        <Link className={`mobile-emergency${location === '/services/emergency-care' ? ' active' : ''}`} href="/services/emergency-care" onClick={closeMenu}>
+          <span className="emergency-pulse" aria-hidden="true" />{t.emergencyBar.menu}
+        </Link>
         {NAV_PATHS.map((path) => <Link key={path} className={isActive(path) ? 'active' : ''} href={path} onClick={closeMenu} aria-current={isActive(path) ? 'page' : undefined}>{labels[path]}</Link>)}
         <InstagramLink className="mobile-instagram">
           <span>{t.instagram.follow}</span>
