@@ -1969,7 +1969,7 @@ h2 .heading-word--stacked .heading-word-image { display: block; height: 1.7em; m
   background: linear-gradient(135deg, rgba(168, 25, 95, .05), transparent 60%); transition: opacity 300ms ease;
 }
 .department-card:hover:after { opacity: 1; }
-}
+
 
 /* Call band: depth and a soft glow. */
 .call-band-inner { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(150deg, #0F6463 0%, var(--teal-dark) 55%, #083A39 100%); }
