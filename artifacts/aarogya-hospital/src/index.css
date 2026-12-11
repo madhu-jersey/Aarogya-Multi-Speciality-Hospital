@@ -1772,3 +1772,17 @@ h2 .heading-brand { display: inline-block; font-style: normal; white-space: nowr
 }
 /* The Visit subline sat 10px up into the heading; give it room. */
 .visit-section .visit-subline { margin-top: 12px; }
+
+/* AAROGYA-style heading word images. Single words sit inline at the logo's letter height;
+   two-word images (COMPLETE CARE, YOU NEED US) take their own line under the heading text. */
+h2 .heading-word { display: inline-block; vertical-align: baseline; }
+.heading-word-image { display: inline-block; width: auto; height: .82em; max-width: none; margin: 0 .02em; vertical-align: baseline; }
+h2 .heading-word--stacked { display: block; margin-top: .16em; }
+h2 .heading-word--stacked .heading-word-image { display: block; height: 1.7em; max-width: 100%; object-fit: contain; object-position: left bottom; }
+@media (max-width: 767px) {
+  h2 .heading-word--stacked .heading-word-image { height: 1.55em; }
+}
+@media (max-width: 767px) {
+  .heading-word-image { height: .92em; }
+  h2 .heading-word--stacked .heading-word-image { height: 1.95em; }
+}

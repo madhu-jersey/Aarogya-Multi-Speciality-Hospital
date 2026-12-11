@@ -4,6 +4,8 @@ export type Lang = 'en' | 'te';
 
 // Placed in a heading's accent slot to render the AAROGYA wordmark image instead of text.
 export const BRAND_MARK = '__aarogya_wordmark__';
+// Placed in a heading's accent slot to render one of the AAROGYA-style word images in public/assets/headings/.
+export const headingImage = (file: string, alt: string) => `__img:${file}|${alt}__`;
 
 type DoctorText = { name: string; department: string; care: string; timings: string[] };
 // Heading text split around the accented word: [before, accent, after].
@@ -69,7 +71,7 @@ const en = {
   },
   story: {
     label: 'Our story',
-    title: ['From one service to ', 'complete care', ''] as Title,
+    title: ['From one service to ', headingImage('complete-care', 'complete care'), ''] as Title,
     lead: (founded: number) => `Aarogya began in ${founded} with a single service and a simple belief: good treatment should feel personal, and it should be within reach of every family near ${HOSPITAL_INFO.nearbyCity}.`,
     body: (years: number) => `In the ${years} years since, that belief has not changed. What has grown is everything around it. One service became many, a few rooms became a full hospital, and the patients who first walked in became the families who send their neighbours to us today.`,
     quote: '“Tanuku lo elanti hospital ledhu.”',
@@ -101,7 +103,7 @@ const en = {
     },
   },
   services: {
-    title: ['Our ', 'services', ''] as Title,
+    title: ['Our ', headingImage('services', 'services'), ''] as Title,
     subline: "Specialist care in Tanuku across medical, surgical, women's, and emergency services.",
     cards: [
       {
@@ -119,7 +121,7 @@ const en = {
     ],
   },
   doctors: {
-    title: ['Our ', 'doctors', ''] as Title,
+    title: ['Our ', headingImage('doctors', 'doctors'), ''] as Title,
     subline: `Specialist doctors at ${HOSPITAL_INFO.name}, ${HOSPITAL_INFO.nearbyCity}.`,
     areasOfCare: 'Areas of care',
     timingsAria: 'Doctor timings',
@@ -138,7 +140,7 @@ const en = {
     ],
   },
   faq: {
-    title: ['Frequently ', 'asked', ' questions'] as Title,
+    title: ['Frequently ', headingImage('asked', 'asked'), ' questions'] as Title,
     items: FAQ_ITEMS.map((item) => ({ question: item.question as string, answer: item.answer as string })),
   },
   gallery: {
@@ -157,7 +159,7 @@ const en = {
     close: 'Close gallery',
   },
   reviews: {
-    title: ['What patients ', 'say', ''] as Title,
+    title: ['What patients ', headingImage('say', 'say'), ''] as Title,
     subline: "Real experiences shared by patients and their families.",
     summaryAria: 'Google rating: 4.9 out of 5 from 114 reviews',
     starsAria: '5 out of 5 stars',
@@ -173,7 +175,7 @@ const en = {
   },
   visit: {
     label: 'Visit us',
-    title: ["We're here when ", 'you need us.', ''] as Title,
+    title: ["We're here when ", headingImage('you-need-us', 'you need us'), ''] as Title,
     subline: 'Plan your visit or call the hospital for assistance.',
     address: HOSPITAL_ADDRESS_DISPLAY,
     addressLine: 'Sajjapuram, Andhra Pradesh 534211',

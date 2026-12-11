@@ -65,8 +65,42 @@ function TitleText({ title }: { title: [string, string, string] }) {
       </>
     );
   }
+  const image = /^__img:([a-z-]+)\|(.+)__$/.exec(title[1]);
+  if (image) {
+    const [, file, alt] = image;
+    const size = HEADING_IMAGE_SIZES[file];
+    return (
+      <>
+        {title[0]}
+        <em className={`heading-brand heading-word${size.lines > 1 ? ' heading-word--stacked' : ''}`}>
+          <img
+            className="heading-word-image"
+            src={`/assets/headings/heading-${file}-600.webp`}
+            srcSet={`/assets/headings/heading-${file}-600.webp 600w, /assets/headings/heading-${file}.webp 1200w`}
+            sizes="(max-width: 767px) 70vw, 420px"
+            alt={alt}
+            width={size.width}
+            height={size.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </em>
+        {title[2]}
+      </>
+    );
+  }
   return <>{title[0]}<em>{title[1]}</em>{title[2]}</>;
 }
+
+// Pixel size of each AAROGYA-style heading word image at 1200px wide; two words stack on two lines.
+const HEADING_IMAGE_SIZES: Record<string, { width: number; height: number; lines: number }> = {
+  services: { width: 1200, height: 253, lines: 1 },
+  doctors: { width: 1200, height: 286, lines: 1 },
+  say: { width: 1200, height: 528, lines: 1 },
+  asked: { width: 1200, height: 392, lines: 1 },
+  'you-need-us': { width: 1200, height: 508, lines: 2 },
+  'complete-care': { width: 1200, height: 480, lines: 2 },
+};
 
 export function About() {
   const { t } = useLanguage();
