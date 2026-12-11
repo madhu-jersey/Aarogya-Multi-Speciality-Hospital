@@ -1,23 +1,25 @@
+import { Link } from 'wouter';
 import { InstagramLink, PHONE, TEL } from './common';
+import { DEPARTMENTS } from '@/lib/departments';
 import { HOSPITAL_INFO } from '@/lib/hospital';
 import { useLanguage } from '@/lib/i18n';
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const links = [
-    { label: t.nav.ourStory, href: '#our-story' },
-    { label: t.nav.services, href: '#services' },
-    { label: t.nav.doctors, href: '#doctors' },
-    { label: t.nav.whyChooseUs, href: '#why-choose-us' },
-    { label: t.nav.gallery, href: '#gallery' },
-    { label: t.nav.reviews, href: '#reviews' },
-    { label: t.nav.visit, href: '#visit' },
-    { label: t.nav.faq, href: '#faq' },
+    { label: t.pages.home, href: '/' },
+    { label: t.pages.about, href: '/about' },
+    { label: t.nav.services, href: '/services' },
+    { label: t.nav.doctors, href: '/doctors' },
+    { label: t.nav.gallery, href: '/gallery' },
+    { label: t.nav.reviews, href: '/reviews' },
+    { label: t.nav.visit, href: '/contact' },
+    { label: t.nav.faq, href: '/faq' },
   ];
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-grid">
+        <div className="footer-grid footer-grid--pages">
           <div className="reveal">
             <div className="footer-brand-tile">
               <picture className="logo-picture">
@@ -32,7 +34,13 @@ export function Footer() {
           <div className="reveal">
             <h3>{t.footer.explore}</h3>
             <nav className="footer-nav" aria-label={t.footer.nav}>
-              {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
+              {links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+            </nav>
+          </div>
+          <div className="reveal">
+            <h3>{t.pages.allDepartments}</h3>
+            <nav className="footer-nav" aria-label={t.pages.allDepartments}>
+              {DEPARTMENTS.map((department) => <Link key={department.slug} href={`/services/${department.slug}`}>{department[lang].name}</Link>)}
             </nav>
           </div>
           <div className="footer-connect reveal">

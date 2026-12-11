@@ -8,6 +8,9 @@ import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { Hero } from './components/Hero';
 import { Header, MobileActionBar } from './components/common';
 import { About, Doctors, FAQ, HospitalGallery, OurStory, Reviews, Services, Visit, WhyChooseUs } from './components/Sections';
+import { CallBand, DepartmentPage, DepartmentsGrid, PageLayout } from './components/Pages';
+import { findDepartment } from './lib/departments';
+import { ROUTES, type PageRoute } from './lib/routes';
 import { Footer } from './components/Footer';
 import { updateSearchMetadata } from './lib/seo';
 import { LanguageProvider } from './lib/i18n';
@@ -18,6 +21,50 @@ const queryClient = new QueryClient();
 function RoutedErrorBoundary({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
+}
+
+// The main content for each page of the site.
+function PageContent({ route }: { route: PageRoute }) {
+  switch (route.kind) {
+    case 'home':
+      return (
+        <>
+          <Hero />
+          <About />
+          <Services />
+          <WhyChooseUs />
+          <Reviews />
+          <Visit />
+        </>
+      );
+    case 'about':
+      return <PageLayout route={route} primary={<OurStory />}><WhyChooseUs /><CallBand /></PageLayout>;
+    case 'services':
+      return <PageLayout route={route} primary={<Services />}><DepartmentsGrid /><CallBand /></PageLayout>;
+    case 'department': {
+      const department = findDepartment(route.slug ?? '');
+      return department ? <><DepartmentPage department={department} route={route} /><CallBand /></> : null;
+    }
+    case 'doctors':
+      return <PageLayout route={route} primary={<Doctors />}><CallBand /></PageLayout>;
+    case 'gallery':
+      return <PageLayout route={route} primary={<HospitalGallery />}><CallBand /></PageLayout>;
+    case 'reviews':
+      return <PageLayout route={route} primary={<Reviews />}><CallBand /></PageLayout>;
+    case 'contact':
+      return <PageLayout route={route} primary={<Visit />} />;
+    case 'faq':
+      return <PageLayout route={route} primary={<FAQ />}><CallBand /></PageLayout>;
+  }
+}
+
+// New page, new scroll position: start at the top.
+function ScrollToTop() {
+  const [location] = useLocation();
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [location]);
+  return null;
 }
 
 function SearchHead() {
@@ -74,28 +121,22 @@ function App() {
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
           <SearchHead />
+          <ScrollToTop />
           <RoutedErrorBoundary>
             <Switch>
-              <Route path="/">
-                <>
-                  <div className="top-progress" aria-hidden="true" />
-                  <Header />
-                  <main>
-                    <Hero />
-                    <About />
-                    <OurStory />
-                    <Services />
-                    <Doctors />
-                    <WhyChooseUs />
-                    <HospitalGallery />
-                    <Reviews />
-                    <Visit />
-                    <FAQ />
-                  </main>
-                  <Footer />
-                  <MobileActionBar />
-                </>
-              </Route>
+              {ROUTES.map((route) => (
+                <Route path={route.path} key={route.path}>
+                  <>
+                    <div className="top-progress" aria-hidden="true" />
+                    <Header />
+                    <main className={`page page--${route.kind}`}>
+                      <PageContent route={route} />
+                    </main>
+                    <Footer />
+                    <MobileActionBar />
+                  </>
+                </Route>
+              ))}
               <Route component={NotFound} />
             </Switch>
           </RoutedErrorBoundary>

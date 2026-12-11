@@ -1,10 +1,12 @@
-import { type CSSProperties, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { createContext, type CSSProperties, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { Link } from 'wouter';
 import { Activity, Ambulance, BriefcaseMedical, Building2, Check, Clock3, FlaskConical, HeartPulse, Plus, Quote, Sprout, SquarePen, Stethoscope, Syringe, TrendingUp, UsersRound } from 'lucide-react';
 import { DIRECTIONS, GOOGLE_REVIEWS, Icon, magneticPointerLeave, magneticPointerMove, PHONE, TEL } from './common';
 import { ClinicHours } from './Hero';
 import { DOCTORS, HOSPITAL_INFO, HOSPITAL_MAP_EMBED } from '@/lib/hospital';
 import { useLanguage } from '@/lib/i18n';
 import { BRAND_MARK } from '@/lib/translations';
+import { DEPARTMENTS } from '@/lib/departments';
 
 const reviews = [
   {
@@ -29,21 +31,29 @@ const reviews = [
   },
 ];
 
-function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`reveal ${className}`}>{children}</div>;
+}
+
+// True when a section is the main content of its own page: its heading becomes the page's h1.
+export const PageHeadingContext = createContext(false);
+
+function SectionHeading({ children, className }: { children: ReactNode; className?: string }) {
+  const Tag = useContext(PageHeadingContext) ? 'h1' : 'h2';
+  return <Tag className={className}>{children}</Tag>;
 }
 
 function Heading({ eyebrow, children, subline }: { eyebrow?: string; children: ReactNode; subline?: string }) {
   return (
     <>
       {eyebrow && <p className="section-label reveal">{eyebrow}</p>}
-      <Reveal><h2>{children}</h2></Reveal>
+      <Reveal><SectionHeading>{children}</SectionHeading></Reveal>
       {subline && <Reveal><p className="section-subline">{subline}</p></Reveal>}
     </>
   );
 }
 
-function TitleText({ title }: { title: [string, string, string] }) {
+export function TitleText({ title }: { title: [string, string, string] }) {
   if (title[1] === BRAND_MARK) {
     return (
       <>
@@ -124,7 +134,7 @@ export function About() {
             </Reveal>
           ))}
         </div>
-        <Reveal><a className="button button-outline" href="#doctors"><span>{t.about.meetDoctors}</span><Icon name="arrow" /></a></Reveal>
+        <Reveal><Link className="button button-outline" href="/doctors"><span>{t.about.meetDoctors}</span><Icon name="arrow" /></Link></Reveal>
       </div>
     </section>
   );
@@ -148,7 +158,7 @@ export function OurStory() {
       <div className="container story-grid">
         <div className="story-copy">
           <p className="section-label reveal">{t.story.label}</p>
-          <Reveal><h2><TitleText title={t.story.title} /></h2></Reveal>
+          <Reveal><SectionHeading><TitleText title={t.story.title} /></SectionHeading></Reveal>
           <Reveal>
             <p className="story-lead">{t.story.lead(founded)}</p>
           </Reveal>
@@ -191,6 +201,13 @@ export function OurStory() {
   );
 }
 
+// Department page for each item in the service cards, by card and item position.
+const SERVICE_LINKS: (string | undefined)[][] = [
+  ['general-medicine', 'pulmonology', 'rheumatology', 'oncology', 'urology', 'general-laparoscopic-surgery', 'neurosurgery', 'emergency-care', 'emergency-care'],
+  [],
+  [],
+];
+
 export function Services() {
   const { t } = useLanguage();
   const cardIcons = [Stethoscope, HeartPulse, Syringe];
@@ -216,8 +233,12 @@ export function Services() {
               <div className="service-icon-well"><CardIcon className="icon" /></div>
               <h3>{card.title}</h3>
               <ul className="service-list">
-                {card.services.map((service, index) => <li key={index}><Check className="icon" />{service}</li>)}
+                {card.services.map((service, index) => {
+                  const slug = SERVICE_LINKS[cardIndex]?.[index];
+                  return <li key={index}><Check className="icon" />{slug ? <Link className="service-link" href={`/services/${slug}`}>{service}</Link> : service}</li>;
+                })}
               </ul>
+              {cardIndex === 1 && <Link className="service-card-more" href="/services/obstetrics-gynaecology">{t.pages.viewDepartment}<Icon name="arrow" /></Link>}
             </article>
             );
           })}
@@ -228,7 +249,7 @@ export function Services() {
 }
 
 // Fade a photo in only once it has fully loaded and decoded, so it never pops in half-painted.
-function revealWhenLoaded(image: HTMLImageElement | null) {
+export function revealWhenLoaded(image: HTMLImageElement | null) {
   if (!image || image.classList.contains('is-loaded')) return;
   const show = () => image.classList.add('is-loaded');
   if (image.complete && image.naturalWidth) {
@@ -278,7 +299,7 @@ export function Doctors() {
                 </picture>
               </div>
               <div className="doctor-details">
-                <p className="doctor-specialty">{text.department}</p>
+                <p className="doctor-specialty">{(() => { const department = DEPARTMENTS.find((d) => d.doctor === doctor.initials); return department ? <Link href={`/services/${department.slug}`}>{text.department}</Link> : text.department; })()}</p>
                 <h3>{text.name}</h3>
                 <p className="doctor-credentials" lang="en">{doctor.degree}</p>
                 <hr className="doctor-divider" />
@@ -772,7 +793,7 @@ export function Visit() {
           <div className="visit-copy">
             <div className="reveal">
               <p className="section-label">{t.visit.label}</p>
-              <h2 className="visit-heading"><TitleText title={t.visit.title} /></h2>
+              <SectionHeading className="visit-heading"><TitleText title={t.visit.title} /></SectionHeading>
               <p className="visit-subline">{t.visit.subline}</p>
             </div>
             <p className="address-block reveal">

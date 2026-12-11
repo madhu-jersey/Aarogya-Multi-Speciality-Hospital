@@ -2,6 +2,7 @@ import { type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useS
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clock3, HeartPulse, Instagram, MapPin, Menu, Phone, X } from 'lucide-react';
 import { GOOGLE_REVIEWS, HOSPITAL_ADDRESS_DISPLAY, HOSPITAL_DIRECTIONS, HOSPITAL_INFO, HOSPITAL_TEL } from '@/lib/hospital';
 import { LanguageToggle, useLanguage } from '@/lib/i18n';
+import { Link, useLocation } from 'wouter';
 
 export const HOSPITAL = HOSPITAL_INFO.name;
 export const TELUGU = HOSPITAL_INFO.teluguName;
@@ -64,12 +65,18 @@ export function MobileActionBar() {
 
   useEffect(() => {
     const heroActions = document.querySelector('.hero-actions');
-    if (!heroActions) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0);
-    });
-    observer.observe(heroActions);
-    return () => observer.disconnect();
+    if (heroActions) {
+      const observer = new IntersectionObserver(([entry]) => {
+        setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      });
+      observer.observe(heroActions);
+      return () => observer.disconnect();
+    }
+    // Inner pages have no hero buttons: show the bar once the visitor has scrolled a little.
+    const onScroll = () => setVisible(window.scrollY > 160);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
@@ -80,21 +87,24 @@ export function MobileActionBar() {
   );
 }
 
-const NAV_IDS = ['services', 'doctors', 'gallery', 'reviews', 'visit', 'faq'] as const;
+const NAV_PATHS = ['/services', '/doctors', '/about', '/gallery', '/reviews', '/faq', '/contact'] as const;
 
 export function Header() {
   const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState('');
-  const labels: Record<(typeof NAV_IDS)[number], string> = {
-    services: t.nav.services,
-    doctors: t.nav.doctors,
-    gallery: t.nav.gallery,
-    reviews: t.nav.reviews,
-    visit: t.nav.visit,
-    faq: t.nav.faq,
+  const [location] = useLocation();
+  const labels: Record<(typeof NAV_PATHS)[number], string> = {
+    '/services': t.nav.services,
+    '/doctors': t.nav.doctors,
+    '/about': t.pages.about,
+    '/gallery': t.nav.gallery,
+    '/reviews': t.nav.reviews,
+    '/faq': t.nav.faq,
+    '/contact': t.nav.visit,
   };
+  // A department page counts as Services.
+  const isActive = (path: string) => location === path || location.startsWith(`${path}/`);
 
   useEffect(() => {
     let frame = 0;
@@ -112,16 +122,9 @@ export function Header() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    const sections = NAV_IDS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const observer = new IntersectionObserver((entries) => {
-      const current = entries.find((entry) => entry.isIntersecting);
-      if (current) setActive(current.target.id);
-    }, { rootMargin: '-28% 0px -60% 0px' });
-    sections.forEach((section) => observer.observe(section));
     return () => {
       window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(frame);
-      observer.disconnect();
     };
   }, []);
 
@@ -129,15 +132,15 @@ export function Header() {
   return (
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="container header-inner">
-        <a className="brand" href="#home" aria-label={t.header.homeAria}>
+        <Link className="brand" href="/" aria-label={t.header.homeAria}>
           <Logo />
           <span className="brand-copy">
             <span className="brand-name">{HOSPITAL}</span>
           <span className="brand-telugu telugu" lang="te">{TELUGU}</span>
           </span>
-        </a>
+        </Link>
         <nav className="nav" aria-label={t.header.mainNav}>
-          {NAV_IDS.map((id) => <a key={id} className={active === id ? 'active' : ''} href={`#${id}`}>{labels[id]}</a>)}
+          {NAV_PATHS.map((path) => <Link key={path} className={isActive(path) ? 'active' : ''} href={path} aria-current={isActive(path) ? 'page' : undefined}>{labels[path]}</Link>)}
         </nav>
         <LanguageToggle className="header-lang" />
         <InstagramLink className="header-instagram" />
@@ -147,7 +150,7 @@ export function Header() {
         </button>
       </div>
       <nav className={`mobile-panel ${menuOpen ? 'open' : ''}`} aria-label={t.header.mobileNav}>
-        {NAV_IDS.map((id) => <a key={id} href={`#${id}`} onClick={closeMenu}>{labels[id]}</a>)}
+        {NAV_PATHS.map((path) => <Link key={path} className={isActive(path) ? 'active' : ''} href={path} onClick={closeMenu} aria-current={isActive(path) ? 'page' : undefined}>{labels[path]}</Link>)}
         <InstagramLink className="mobile-instagram">
           <span>{t.instagram.follow}</span>
         </InstagramLink>
