@@ -1,15 +1,14 @@
 export const HOSPITAL_INFO = {
-  // Temporary Vercel domain. When the purchased domain is connected, set it here and set noindex to false;
-  // canonical, robots.txt, sitemap, and structured data all follow these two values.
-  siteDomain: 'aarogya-multi-speciality-hospital.vercel.app',
+  // The hospital's own domain; canonical, robots.txt, sitemap, and structured data all follow it.
+  siteDomain: 'aarogyamultispecialityhospitaltanuku.com',
   facebookUrl: 'https://www.facebook.com/share/1BubDwUVjT/',
   instagramUrl: 'https://www.instagram.com/aarogyamultyspecialtyhospital/',
   instagramHandle: '@aarogyamultyspecialtyhospital',
   // Google Maps listing (CID) for this hospital, used to link the site to its Google Business Profile.
   googleMapsUrl: 'https://www.google.com/maps?cid=7150611576903896105',
   alternatePhone: '+919966193444',
-  // Hidden from search engines until the purchased domain is live.
-  noindex: true,
+  // Set to true to hide the whole site from search engines.
+  noindex: false,
   name: 'Aarogya Multi Speciality Hospital',
   foundingYear: 2021,
   teluguName: 'ఆరోగ్య మల్టీ స్పెషాలిటీ హాస్పిటల్',
