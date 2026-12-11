@@ -1751,3 +1751,24 @@ h2 .heading-brand { display: inline-block; font-style: normal; white-space: nowr
 @media (prefers-reduced-motion: reduce) {
   .doctors-section .doctor-portrait img.doctor-photo { transition: none; }
 }
+
+/* Heading accent words styled like the AAROGYA wordmark: heavy capitals, magenta-to-wine gradient, 3D edge. */
+.section h2 em:not(.heading-brand) {
+  display: inline-block;
+  padding: 0 .02em .06em;
+  font-family: 'Archivo Black', 'Noto Sans Telugu', 'DM Sans', sans-serif;
+  font-size: .9em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: #a8195f;
+  background: linear-gradient(180deg, #d02a72 0%, #a8195f 46%, #7c0b41 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 .045em 0 #5e0731) drop-shadow(0 .1em .12em rgba(94, 7, 49, .28));
+}
+/* The Visit subline sat 10px up into the heading; give it room. */
+.visit-section .visit-subline { margin-top: 12px; }
