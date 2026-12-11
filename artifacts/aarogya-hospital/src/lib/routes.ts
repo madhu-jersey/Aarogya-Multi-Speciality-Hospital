@@ -83,7 +83,7 @@ const STATIC_ROUTES: PageRoute[] = [
     path: '/reviews',
     kind: 'reviews',
     title: 'Patient Reviews | Aarogya Hospital, Tanuku (4.9 on Google)',
-    description: 'Read what patients and families say about Aarogya Multi Speciality Hospital, Tanuku, rated 4.9 from 114 Google reviews.',
+    description: 'Read what patients and families say about Aarogya Multi Speciality Hospital, Tanuku, rated 4.9 from 132 Google reviews.',
     label: 'Reviews',
     changefreq: 'monthly',
     priority: 0.6,

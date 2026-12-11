@@ -161,9 +161,9 @@ const en = {
   reviews: {
     title: ['What patients ', headingImage('say', 'say'), ''] as Title,
     subline: "Real experiences shared by patients and their families.",
-    summaryAria: 'Google rating: 4.9 out of 5 from 114 reviews',
+    summaryAria: 'Google rating: 4.9 out of 5 from 132 reviews',
     starsAria: '5 out of 5 stars',
-    count: '114 reviews',
+    count: '132 reviews',
     write: 'Write a review',
     readMore: 'Read more reviews on Google',
     cardStarsAria: 'Five stars',
@@ -430,9 +430,9 @@ const te: Dictionary = {
   reviews: {
     title: ['రోగులు ', 'ఏమంటున్నారు', ''],
     subline: "రోగులు, వారి కుటుంబాలు పంచుకున్న నిజమైన అనుభవాలు.",
-    summaryAria: 'గూగుల్ రేటింగ్: 114 సమీక్షల నుండి 5కి 4.9',
+    summaryAria: 'గూగుల్ రేటింగ్: 132 సమీక్షల నుండి 5కి 4.9',
     starsAria: '5కి 5 నక్షత్రాలు',
-    count: '114 సమీక్షలు',
+    count: '132 సమీక్షలు',
     write: 'సమీక్ష రాయండి',
     readMore: 'గూగుల్‌లో మరిన్ని సమీక్షలు',
     cardStarsAria: 'ఐదు నక్షత్రాలు',

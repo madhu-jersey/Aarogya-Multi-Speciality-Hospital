@@ -59,6 +59,7 @@ export function buildStructuredData(origin: string, path = '/') {
     foundingDate: String(HOSPITAL_INFO.foundingYear),
     openingHoursSpecification: allDay,
     isAcceptingNewPatients: true,
+    amenityFeature: { '@type': 'LocationFeatureSpecification', name: 'Wheelchair-accessible entrance', value: true },
     medicalSpecialty: MEDICAL_SPECIALTIES,
     availableService: MEDICAL_SERVICES.map((service) => ({ '@type': service.type, name: service.name })),
     department: [
