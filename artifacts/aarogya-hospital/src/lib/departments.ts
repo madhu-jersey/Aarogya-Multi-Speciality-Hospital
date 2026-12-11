@@ -48,7 +48,7 @@ export const DEPARTMENTS: Department[] = [
     slug: 'general-medicine',
     specialty: 'PrimaryCare',
     doctor: 'BK',
-    title: 'General Physician in Tanuku | Aarogya Multi Speciality Hospital',
+    title: 'General Physician in Tanuku | Aarogya Hospital, Sajjapuram',
     description: 'See Dr. Bollineni Krishna, M.D. (General Physician), in Sajjapuram, Tanuku, daily 9 AM–2 PM and 6–9 PM. Lab tests, 2D Echo and admission on site.',
     keywords: ['general physician Tanuku', 'general medicine Tanuku', 'MD physician Tanuku', 'fever doctor Tanuku'],
     en: {

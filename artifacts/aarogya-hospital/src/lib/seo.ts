@@ -73,7 +73,7 @@ export function buildStructuredData(origin: string, path = '/') {
       },
       ...DEPARTMENTS.map((department) => ({ '@id': `${absolute(`/services/${department.slug}`)}#department` })),
     ],
-    member: DOCTORS.map((_, index) => ({ '@id': physicianId(index) })),
+    member: DOCTORS.map((doctor, index) => ({ '@type': 'Physician', '@id': physicianId(index), name: doctor.name, url: absolute('/doctors') })),
     sameAs: [HOSPITAL_INFO.instagramUrl, HOSPITAL_INFO.facebookUrl, HOSPITAL_INFO.googleMapsUrl],
   };
   // A short hospital record for the other pages, enough to stand on its own.
@@ -122,6 +122,8 @@ export function buildStructuredData(origin: string, path = '/') {
     name: route.title,
     description: route.description,
     inLanguage: 'en-IN',
+    primaryImageOfPage: { '@type': 'ImageObject', contentUrl: absolute(route.share.path), width: route.share.width, height: route.share.height, caption: route.share.alt },
+    keywords: route.keywords.join(', '),
     isPartOf: { '@id': `${origin}/#website` },
     about: { '@id': hospitalId },
     ...(route.kind === 'home' ? {} : { breadcrumb: { '@id': `${pageUrl}#breadcrumb` } }),
@@ -150,7 +152,7 @@ export function buildStructuredData(origin: string, path = '/') {
   let graph: unknown[];
   switch (route.kind) {
     case 'home':
-      graph = [hospital, ...DOCTORS.map((_, index) => physician(index)), website, webPage('MedicalWebPage', { primaryImageOfPage: absolute(HOSPITAL_INFO.image), specialty: MEDICAL_SPECIALTIES })];
+      graph = [hospital, ...DOCTORS.map((_, index) => physician(index)), website, webPage('MedicalWebPage', { specialty: MEDICAL_SPECIALTIES })];
       break;
     case 'about':
       graph = [hospital, website, webPage('AboutPage'), ...breadcrumb];
@@ -196,7 +198,7 @@ export function buildStructuredData(origin: string, path = '/') {
         clinic,
         ...(doctorIndex >= 0 ? [physician(doctorIndex)] : []),
         website,
-        webPage('MedicalWebPage', { specialty: department.specialty, mainEntity: { '@id': `${pageUrl}#department` }, keywords: department.keywords.join(', ') }),
+        webPage('MedicalWebPage', { specialty: department.specialty, mainEntity: { '@id': `${pageUrl}#department` } }),
         ...breadcrumb,
       ];
       break;
@@ -255,10 +257,11 @@ export function updateSearchMetadata(pathname: string, configuredSiteUrl?: strin
     return;
   }
   const pageUrl = new URL(route.path, `${origin}/`).href;
-  const imageUrl = new URL(HOSPITAL_INFO.image, `${origin}/`).href;
+  const imageUrl = new URL(route.share.path, `${origin}/`).href;
 
   document.title = route.title;
   setMeta('meta[name="description"]', 'name', 'description', route.description);
+  setMeta('meta[name="keywords"]', 'name', 'keywords', route.keywords.join(', '));
   setMeta('meta[name="robots"]', 'name', 'robots', HOSPITAL_INFO.noindex || isLocal ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1');
   setMeta('meta[name="theme-color"]', 'name', 'theme-color', '#A8195F');
   setMeta('meta[property="og:title"]', 'property', 'og:title', route.title);
@@ -266,11 +269,15 @@ export function updateSearchMetadata(pathname: string, configuredSiteUrl?: strin
   setMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
   setMeta('meta[property="og:url"]', 'property', 'og:url', pageUrl);
   setMeta('meta[property="og:image"]', 'property', 'og:image', imageUrl);
+  setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(route.share.width));
+  setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(route.share.height));
+  setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', route.share.alt);
   setMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_IN');
   setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', route.title);
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', route.description);
   setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', imageUrl);
+  setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', route.share.alt);
   setLink('canonical', pageUrl);
   setLink('alternate', pageUrl, 'en-IN');
   setLink('alternate', pageUrl, 'x-default');

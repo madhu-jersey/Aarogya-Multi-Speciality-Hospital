@@ -135,8 +135,8 @@ h2 em, h1 em { color: var(--magenta); font-family: 'Playfair Display', serif; fo
 .service-card:hover { transform: translateY(-6px); box-shadow: 0 23px 50px rgba(47,26,40,.12); border-color: rgba(168,25,95,.24); }
 .service-card:hover:before { transform: scaleX(1); }
 .service-card:hover:after { opacity: 1; }
-.service-card h3 { font-size: 27px; margin: 21px 0 22px; transition: color .25s; position: relative; z-index: 1; }
-.service-card:hover h3 { color: var(--teal); }
+.service-card :is(h3, h2.as-h3) { font-size: 27px; margin: 21px 0 22px; transition: color .25s; position: relative; z-index: 1; }
+.service-card:hover :is(h3, h2.as-h3) { color: var(--teal); }
 .service-icon-well { width: 58px; height: 58px; border-radius: 18px; background: var(--tint); display: grid; place-items: center; color: var(--magenta); }
 .service-icon-well .icon { width: 30px; height: 30px; }
 .service-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 13px 18px; position: relative; z-index: 1; }
@@ -151,9 +151,9 @@ h2 em, h1 em { color: var(--magenta); font-family: 'Playfair Display', serif; fo
 .doctor-portrait { --spot-x: 50%; --spot-y: 50%; position: relative; width: 170px; height: 170px; border-radius: 50%; overflow: hidden; background: #F4E5EE; display: grid; place-items: center; color: var(--magenta); font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(168,25,95,.09); }
 .doctor-portrait:after { content: ''; position: absolute; inset: 0; background: radial-gradient(140px circle at var(--spot-x) var(--spot-y), rgba(168,25,95,.18), transparent 70%); pointer-events: none; }
 .doctor-portrait img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-.doctor-details h3 { position: relative; width: fit-content; font-size: 22px; margin: 0 0 4px; color: var(--magenta); }
-.doctor-details h3:after { content: ''; position: absolute; bottom: -3px; left: 0; height: 1px; background: var(--magenta); width: 100%; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
-.doctor-card:hover .doctor-details h3:after { transform: scaleX(1); }
+.doctor-details :is(h3, h2.as-h3) { position: relative; width: fit-content; font-size: 22px; margin: 0 0 4px; color: var(--magenta); }
+.doctor-details :is(h3, h2.as-h3):after { content: ''; position: absolute; bottom: -3px; left: 0; height: 1px; background: var(--magenta); width: 100%; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.doctor-card:hover .doctor-details :is(h3, h2.as-h3):after { transform: scaleX(1); }
 .doctor-telugu { margin: 0 0 10px; color: var(--teal-dark); font-size: 13px; }
 .doctor-credentials { color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.45; margin: 0 0 5px; }
 .doctor-specialty { color: var(--muted); font-size: 13px; margin: 0 0 5px; transition: transform .25s; }
@@ -309,11 +309,11 @@ h2 em, h1 em { color: var(--magenta); font-family: 'Playfair Display', serif; fo
   .feature-tile strong { font-size: 14px; }
   .services-grid, .reviews-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 0; padding: 27px 24px 36px; }
-  .service-card h3 { font-size: 23px; }
+  .service-card :is(h3, h2.as-h3) { font-size: 23px; }
   .service-list { grid-template-columns: 1fr; gap: 10px; }
   .doctor-card { grid-template-columns: 95px 1fr; gap: 17px; padding: 18px; min-height: 0; }
   .doctor-portrait { width: 92px; height: 92px; font-size: 30px; }
-  .doctor-details h3 { font-size: 17px; }
+  .doctor-details :is(h3, h2.as-h3) { font-size: 17px; }
   .doctor-telugu { font-size: 11px; }
   .doctor-credentials { font-size: 12px; }
   .doctor-specialty { font-size: 12px; }
@@ -342,7 +342,7 @@ h2 em, h1 em { color: var(--magenta); font-family: 'Playfair Display', serif; fo
   .header-call { padding: 0 13px; }
   .doctor-card { grid-template-columns: 78px 1fr; gap: 12px; }
   .doctor-portrait { width: 76px; height: 76px; font-size: 26px; }
-  .doctor-details h3 { font-size: 16px; }
+  .doctor-details :is(h3, h2.as-h3) { font-size: 16px; }
   .trust-item { font-size: 11px; }
 }
 @media (pointer: coarse) {
@@ -585,7 +585,7 @@ h2 em, h1 em { color: var(--magenta); font-family: 'Playfair Display', serif; fo
   transition: none;
 }
 .doctors-section .doctor-card:hover .doctor-specialty { transform: none; }
-.doctors-section .doctor-details h3 {
+.doctors-section .doctor-details :is(h3, h2.as-h3) {
   width: auto;
   margin: 0 0 8px;
   color: #3A1F2E;
@@ -595,7 +595,7 @@ h2 em, h1 em { color: var(--magenta); font-family: 'Playfair Display', serif; fo
   line-height: 1.2;
   letter-spacing: -.035em;
 }
-.doctors-section .doctor-details h3:after { display: none; }
+.doctors-section .doctor-details :is(h3, h2.as-h3):after { display: none; }
 .doctors-section .doctor-credentials {
   margin: 0;
   color: #3D3039;
@@ -617,11 +617,11 @@ h2 em, h1 em { color: var(--magenta); font-family: 'Playfair Display', serif; fo
   .doctors-section .doctor-card { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px; }
   .doctors-section .doctor-portrait { width: min(100%, 280px); justify-self: center; }
   .doctors-section .doctor-monogram { width: 112px; font-size: 38px; }
-  .doctors-section .doctor-details h3 { font-size: clamp(24px, 7vw, 30px); }
+  .doctors-section .doctor-details :is(h3, h2.as-h3) { font-size: clamp(24px, 7vw, 30px); }
 }
 @media (max-width: 389px) {
   .doctors-section .doctor-card { padding: 20px; }
-  .doctors-section .doctor-details h3 { font-size: 24px; }
+  .doctors-section .doctor-details :is(h3, h2.as-h3) { font-size: 24px; }
   .doctors-section .doctor-credentials, .doctors-section .doctor-care { font-size: 15px; }
 }
 
@@ -1039,14 +1039,14 @@ body { overflow-x: clip; }
 .why-icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 20px; border-radius: 16px; color: #0E7C7B; background: rgba(14,124,123,.1); }
 .why-icon svg { width: 25px; height: 25px; stroke-width: 1.8; transition: transform 450ms cubic-bezier(.22,1,.36,1); }
 .why-card:hover .why-icon svg { transform: scale(1.1) rotate(-5deg); }
-.why-card h3 { margin: 0 0 9px; color: #3A1F2E; font-size: 19px; line-height: 1.25; }
+.why-card :is(h3, h2.as-h3) { margin: 0 0 9px; color: #3A1F2E; font-size: 19px; line-height: 1.25; }
 .why-card p { margin: 0; color: #5B4A55; font-size: 15px; line-height: 1.65; }
 .why-grid .why-card { transition-delay: var(--item-delay,0ms); }
 .faq-section { background: #FBF3F7; }
 .faq-container { max-width: 920px; }
 .faq-list { display: grid; gap: 12px; }
 .faq-item { overflow: hidden; border: 1px solid rgba(168,25,95,.1); border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgba(58,31,46,.045); transition: transform 700ms cubic-bezier(.22,1,.36,1), opacity 700ms cubic-bezier(.22,1,.36,1); transition-delay: var(--item-delay,0ms); }
-.faq-item h3 { margin: 0; }
+.faq-item :is(h3, h2.as-h3) { margin: 0; }
 .faq-trigger { width: 100%; min-height: 64px; padding: 14px 20px 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border: 0; color: #3A1F2E; background: transparent; text-align: left; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
 .faq-trigger:focus-visible, .gallery-tile:focus-visible, .gallery-close:focus-visible, .gallery-arrow:focus-visible { outline: 3px solid #A8195F; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(168,25,95,.16); }
 .faq-toggle { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: #0E7C7B; background: rgba(14,124,123,.09); transition: transform 400ms cubic-bezier(.22,1,.36,1), color 300ms ease, background-color 300ms ease; }
@@ -1101,7 +1101,7 @@ body { overflow-x: clip; }
   .why-grid { gap: 12px; }
   .why-card { min-height: 0; padding: 22px 18px; border-radius: 20px; }
   .why-icon { width: 42px; height: 42px; margin-bottom: 14px; border-radius: 14px; }
-  .why-card h3 { font-size: 17px; }
+  .why-card :is(h3, h2.as-h3) { font-size: 17px; }
   .why-card p { font-size: 14px; }
   .faq-trigger { min-height: 60px; padding: 13px 15px; font-size: 15px; }
   .faq-panel-inner { padding-right: 16px; padding-left: 16px; }
@@ -1155,7 +1155,7 @@ body { overflow-x: clip; }
 }
 .service-card:before { height: 3px; background: linear-gradient(90deg, #A8195F, #E8B8D0 72%, #FBF3F7); }
 .service-card:after { background: radial-gradient(250px circle at var(--spot-x) var(--spot-y), rgba(168,25,95,.075), transparent 72%); }
-.service-card h3 { min-height: 56px; margin: 20px 0 14px; font-size: clamp(21px, 1.8vw, 25px); line-height: 1.2; }
+.service-card :is(h3, h2.as-h3) { min-height: 56px; margin: 20px 0 14px; font-size: clamp(21px, 1.8vw, 25px); line-height: 1.2; }
 .service-icon-well { width: 54px; height: 54px; flex: 0 0 54px; border: 1px solid rgba(168,25,95,.1); border-radius: 17px; background: linear-gradient(145deg, #FBF3F7, #F6E5EE); }
 .service-icon-well .icon { width: 26px; height: 26px; }
 .service-list { grid-template-columns: minmax(0,1fr); gap: 0; margin-top: 0; }
@@ -1167,12 +1167,12 @@ body { overflow-x: clip; }
 @media (max-width: 1199px) {
   .services-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .service-card { padding: 28px; }
-  .service-card h3 { font-size: 24px; }
+  .service-card :is(h3, h2.as-h3) { font-size: 24px; }
 }
 @media (max-width: 767px) {
   .services-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .service-card { min-height: 0; padding: 25px 23px; border-radius: 23px; }
-  .service-card h3 { min-height: 0; margin: 16px 0 12px; font-size: 22px; }
+  .service-card :is(h3, h2.as-h3) { min-height: 0; margin: 16px 0 12px; font-size: 22px; }
   .service-list { margin-top: 0; }
 }
 
@@ -1196,7 +1196,7 @@ body { overflow-x: clip; }
 .story-step:last-child .story-node { background: var(--teal); box-shadow: 0 0 0 6px #FBF3F7, 0 8px 18px rgba(14,124,123,.25); }
 .story-node svg { width: 20px; height: 20px; stroke-width: 2; }
 .story-when { margin: 0 0 4px; color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.story-step h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.25; }
+.story-step :is(h3, h2.as-h3) { margin: 0 0 8px; font-size: 21px; line-height: 1.25; }
 .story-step p:last-child { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
 .story-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 22px 0 0; border-radius: 22px; overflow: hidden; background: var(--teal-dark); }
 .story-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding: 20px 14px; text-align: center; }
@@ -1211,7 +1211,7 @@ body { overflow-x: clip; }
   .story-step { padding: 20px 18px 20px 70px; border-radius: 18px; }
   .story-timeline:before { left: 23px; }
   .story-node { left: 4px; width: 38px; height: 38px; }
-  .story-step h3 { font-size: 18px; }
+  .story-step :is(h3, h2.as-h3) { font-size: 18px; }
   .story-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-stats > div:nth-child(3) { border-left: 0; }
   .story-stats > div:nth-child(n + 3) { border-top: 1px solid rgba(255,255,255,.14); }
@@ -1495,24 +1495,24 @@ main, footer, .nav { transition: opacity 180ms ease; }
 
 /* Telugu typography: no negative tracking (it breaks conjuncts), taller lines, slightly calmer sizes. */
 .lang-te body { line-height: 1.8; }
-.lang-te h1, .lang-te h2, .lang-te h3, .lang-te h4, .lang-te .hero-title-sub, .lang-te h2 em, .lang-te .doctor-details h3, .lang-te .faq-trigger { letter-spacing: 0 !important; }
+.lang-te h1, .lang-te h2, .lang-te h3, .lang-te h4, .lang-te .hero-title-sub, .lang-te h2 em, .lang-te .doctor-details :is(h3, h2.as-h3), .lang-te .faq-trigger { letter-spacing: 0 !important; }
 .lang-te h2 { font-size: clamp(30px, 4.2vw, 48px); line-height: 1.35; }
-.lang-te h3 { line-height: 1.4; }
+.lang-te h3, .lang-te h2.as-h3 { line-height: 1.4; }
 .lang-te h2 em, .lang-te .hero-title-sub, .lang-te .story-quote blockquote { font-style: normal; }
 .lang-te .hero h1.hero-title { line-height: 1.2; }
 .lang-te .hero-title-sub { font-size: .6em; line-height: 1.3; }
 .lang-te .hero-telugu { font-family: 'DM Sans', sans-serif; font-weight: 600; letter-spacing: -.01em; }
 .lang-te .section-label, .lang-te .story-when { letter-spacing: .02em; }
 .lang-te.has-reveal-observer .section-label.reveal.is-visible { animation-name: premiumReveal; }
-.lang-te .doctors-section .doctor-details h3 { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.35; }
-.lang-te .service-card h3 { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.4; }
+.lang-te .doctors-section .doctor-details :is(h3, h2.as-h3) { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.35; }
+.lang-te .service-card :is(h3, h2.as-h3) { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.4; }
 .lang-te .hours-row.hospital-timing-slot span, .lang-te .hero .hours-row.hospital-timing-slot span:last-child { white-space: normal; }
 .lang-te .reviews-score strong { letter-spacing: -.04em; }
 .lang-te .nav a { font-size: 15px; }
 .lang-te .hero-actions .button { white-space: normal; text-align: center; line-height: 1.3; }
 @media (max-width: 767px) {
   .lang-te h2 { font-size: 30px; }
-  .lang-te .doctors-section .doctor-details h3 { font-size: 22px; }
+  .lang-te .doctors-section .doctor-details :is(h3, h2.as-h3) { font-size: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1623,7 +1623,7 @@ h2 .heading-brand { display: inline-block; font-style: normal; white-space: nowr
   .story-quote { margin-top: 22px; }
 
   /* Services: lists sit flush under the heading. */
-  .service-card h3 { margin: 14px 0 8px; }
+  .service-card :is(h3, h2.as-h3) { margin: 14px 0 8px; }
 
   /* Doctors: a full-width, thumb-sized booking button. */
   .doctors-section .doctors-grid { gap: 20px; }
@@ -1634,7 +1634,7 @@ h2 .heading-brand { display: inline-block; font-style: normal; white-space: nowr
   .why-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .why-card { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 14px; align-items: start; min-height: 0; padding: 18px; }
   .why-icon { grid-row: span 2; margin: 0; }
-  .why-card h3 { margin: 1px 0 4px; font-size: 17px; }
+  .why-card :is(h3, h2.as-h3) { margin: 1px 0 4px; font-size: 17px; }
 
   /* Gallery */
   .gallery-more { margin-top: 20px; }
@@ -2038,7 +2038,7 @@ h2, .section h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.14; }
 .section { padding: 96px 0; }
 .page:not(.page--home) > .section:nth-child(2) { padding-top: 36px; }
 .section-subline { margin-bottom: 36px; font-size: 16.5px; }
-.service-card h3 { font-size: 22px; }
+.service-card :is(h3, h2.as-h3) { font-size: 22px; }
 .department-lead { font-size: 17px; }
 
 .hero { min-height: min(calc(100svh - var(--header-height)), 720px); padding: clamp(32px, 4vw, 56px) 0; }
@@ -2061,7 +2061,7 @@ h2, .section h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.14; }
   .page:not(.page--home) > .section:nth-child(2) { padding-top: 24px; }
   .hero h1.hero-title { font-size: clamp(36px, 10vw, 48px); }
   .hero-wordmark { width: min(78vw, 320px); }
-  .service-card h3 { font-size: 21px; }
+  .service-card :is(h3, h2.as-h3) { font-size: 21px; }
   .service-link { min-height: 44px; }
 }
 .lang-te h2, .lang-te .section h1 { font-size: clamp(26px, 3vw, 38px); }
@@ -2075,3 +2075,6 @@ h2, .section h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.14; }
   .hero .hero-lead { margin: 0 0 22px; }
   .hero .hero-emergency { margin: 14px 0 28px; }
 }
+
+/* Card headings rendered as h2 on their own page look exactly like their h3 form. */
+h2.as-h3 { font-size: 1.17em; margin-bottom: 0; line-height: 1.12; letter-spacing: -.035em; }

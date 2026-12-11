@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { HOSPITAL_INFO, SEO_KEYWORDS } from './src/lib/hospital';
+import { DOCTORS, FAQ_ITEMS, HOSPITAL_ADDRESS_DISPLAY, HOSPITAL_INFO, SEO_KEYWORDS } from './src/lib/hospital';
 import { buildStructuredData } from './src/lib/seo';
-import { findDepartment } from './src/lib/departments';
+import { DEPARTMENTS, findDepartment } from './src/lib/departments';
 import { findRoute, ROUTES, type PageRoute } from './src/lib/routes';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
@@ -48,12 +48,30 @@ function crawlFilesPlugin() {
     '',
   ].join('\n');
 
-  // Links to every page inside <noscript>, so crawlers that skip JavaScript still find the whole site.
+  // The page's real content inside <noscript>, so crawlers that skip JavaScript still read each page fully.
   const noscriptFor = (route: PageRoute) => {
+    const e = escapeAttribute;
     const department = route.kind === 'department' ? findDepartment(route.slug ?? '') : undefined;
-    const heading = department ? department.en.h1 : route.kind === 'home' ? `${HOSPITAL_INFO.name}, ${HOSPITAL_INFO.locality}, ${HOSPITAL_INFO.nearbyCity}` : route.title;
-    const links = ROUTES.map((page) => `<li><a href="${page.path}">${escapeAttribute(page.label)}</a></li>`).join('');
-    return `<noscript><h1>${escapeAttribute(heading)}</h1><p>${escapeAttribute(route.description)} Call ${HOSPITAL_INFO.phone}.</p><nav><ul>${links}</ul></nav></noscript>`;
+    const doctor = department?.doctor ? DOCTORS.find((d) => d.initials === department.doctor) : undefined;
+    const parts: string[] = [`<h1>${e(route.heading)}</h1>`, `<p>${e(route.description)}</p>`];
+    if (department) {
+      parts.push(`<p>${e(department.en.lead)}</p>`);
+      parts.push(`<h2>What we offer</h2><ul>${department.en.offers.map((offer) => `<li>${e(offer)}</li>`).join('')}</ul>`);
+      if (doctor) parts.push(`<h2>Your specialist</h2><p>${e(doctor.name)}, ${e(doctor.degree.replace(/\.$/, ''))}. ${e(doctor.timings.join('; '))}.</p>`);
+      if (department.en.note) parts.push(`<p>${e(department.en.note)}</p>`);
+    }
+    if (route.kind === 'services') {
+      parts.push(`<ul>${DEPARTMENTS.map((d) => `<li><a href="/services/${d.slug}">${e(d.en.name)}</a>: ${e(d.en.offers.slice(0, 3).join(', '))}</li>`).join('')}</ul>`);
+    }
+    if (route.kind === 'doctors') {
+      parts.push(`<ul>${DOCTORS.map((d) => `<li>${e(d.name)}, ${e(d.degree.replace(/\.$/, ''))}: ${e(d.department)}. ${e(d.timings.join('; '))}.</li>`).join('')}</ul>`);
+    }
+    if (route.kind === 'faq') {
+      parts.push(FAQ_ITEMS.map((item) => `<h2>${e(item.question)}</h2><p>${e(item.answer)}</p>`).join(''));
+    }
+    parts.push(`<p>${e(HOSPITAL_INFO.name)}, ${e(HOSPITAL_ADDRESS_DISPLAY)} Emergency 24 hours: <a href="tel:${HOSPITAL_INFO.telephone}">${HOSPITAL_INFO.phone}</a>.</p>`);
+    parts.push(`<nav><ul>${ROUTES.map((page) => `<li><a href="${page.path}">${e(page.label)}</a></li>`).join('')}</ul></nav>`);
+    return `<noscript>${parts.join('')}</noscript>`;
   };
 
   // Rewrites the page-specific parts of the built HTML for one route.
@@ -62,15 +80,26 @@ function crawlFilesPlugin() {
     const jsonLd = JSON.stringify(buildStructuredData(origin, route.path)).replaceAll('<', '\\u003c');
     const title = escapeAttribute(route.title);
     const description = escapeAttribute(route.description);
-    const setContent = (source: string, attribute: string) => (match: string) => match.replace(/content="[^"]*"/, () => `content="${source}"`);
-    return html
+    const imageUrl = new URL(route.share.path, `${origin}/`).href;
+    const imageAlt = escapeAttribute(route.share.alt);
+    const setMeta = (pattern: RegExp, value: string) => (source: string) => source.replace(pattern, (match) => match.replace(/content="[^"]*"/, () => `content="${value}"`));
+    const steps = [
+      setMeta(/<meta name="description" content="[^"]*"/, description),
+      setMeta(/<meta name="keywords" content="[^"]*"/, escapeAttribute(route.keywords.join(', '))),
+      setMeta(/<meta property="og:title" content="[^"]*"/, title),
+      setMeta(/<meta property="og:description" content="[^"]*"/, description),
+      setMeta(/<meta property="og:url" content="[^"]*"/, url),
+      setMeta(/<meta property="og:image" content="[^"]*"/, imageUrl),
+      setMeta(/<meta property="og:image:width" content="[^"]*"/, String(route.share.width)),
+      setMeta(/<meta property="og:image:height" content="[^"]*"/, String(route.share.height)),
+      setMeta(/<meta property="og:image:alt" content="[^"]*"/, imageAlt),
+      setMeta(/<meta name="twitter:title" content="[^"]*"/, title),
+      setMeta(/<meta name="twitter:description" content="[^"]*"/, description),
+      setMeta(/<meta name="twitter:image" content="[^"]*"/, imageUrl),
+      setMeta(/<meta name="twitter:image:alt" content="[^"]*"/, imageAlt),
+    ];
+    return steps.reduce((source, step) => step(source), html)
       .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`)
-      .replace(/<meta name="description" content="[^"]*"/, setContent(description, 'description'))
-      .replace(/<meta property="og:title" content="[^"]*"/, setContent(title, 'og:title'))
-      .replace(/<meta property="og:description" content="[^"]*"/, setContent(description, 'og:description'))
-      .replace(/<meta property="og:url" content="[^"]*"/, setContent(url, 'og:url'))
-      .replace(/<meta name="twitter:title" content="[^"]*"/, setContent(title, 'twitter:title'))
-      .replace(/<meta name="twitter:description" content="[^"]*"/, setContent(description, 'twitter:description'))
       .replace(/<link rel="canonical" href="[^"]*"/, () => `<link rel="canonical" href="${url}"`)
       .replace(/<link rel="alternate" hreflang="en-IN" href="[^"]*"/, () => `<link rel="alternate" hreflang="en-IN" href="${url}"`)
       .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*"/, () => `<link rel="alternate" hreflang="x-default" href="${url}"`)

@@ -43,6 +43,11 @@ function SectionHeading({ children, className }: { children: ReactNode; classNam
   return <Tag className={className}>{children}</Tag>;
 }
 
+// A card heading one level below its section heading: h2 under a page's h1, h3 under a section's h2.
+function SubHeading({ children }: { children: ReactNode }) {
+  return useContext(PageHeadingContext) ? <h2 className="as-h3">{children}</h2> : <h3>{children}</h3>;
+}
+
 function Heading({ eyebrow, children, subline }: { eyebrow?: string; children: ReactNode; subline?: string }) {
   return (
     <>
@@ -181,7 +186,7 @@ export function OurStory() {
                 <li className="story-step reveal" key={index}>
                   <span className="story-node"><MilestoneIcon aria-hidden="true" /></span>
                   <p className="story-when">{milestone.when(milestoneYears[index])}</p>
-                  <h3>{milestone.title}</h3>
+                  <SubHeading>{milestone.title}</SubHeading>
                   <p>{milestone.copy}</p>
                 </li>
               );
@@ -233,7 +238,7 @@ export function Services() {
               }}
               onPointerLeave={(event) => { event.currentTarget.style.transform = ''; }}>
               <div className="service-icon-well"><CardIcon className="icon" /></div>
-              <h3>{card.title}</h3>
+              <SubHeading>{card.title}</SubHeading>
               <ul className="service-list">
                 {card.services.map((service, index) => {
                   const href = SERVICE_LINKS[cardIndex]?.[index];
@@ -302,7 +307,7 @@ export function Doctors() {
               </div>
               <div className="doctor-details">
                 <p className="doctor-specialty">{(() => { const department = DEPARTMENTS.find((d) => d.doctor === doctor.initials); return department ? <Link href={`/services/${department.slug}`}>{text.department}</Link> : text.department; })()}</p>
-                <h3>{text.name}</h3>
+                <SubHeading>{text.name}</SubHeading>
                 <p className="doctor-credentials" lang="en">{doctor.degree}</p>
                 <hr className="doctor-divider" />
                 <h4>{t.doctors.areasOfCare}</h4>
@@ -349,7 +354,7 @@ export function WhyChooseUs() {
             return (
             <article className="why-card reveal" key={index}>
               <span className="why-icon"><ReasonIcon aria-hidden="true" /></span>
-              <h3>{reason.title}</h3>
+              <SubHeading>{reason.title}</SubHeading>
               <p>{reason.line}</p>
             </article>
             );
@@ -374,12 +379,12 @@ export function FAQ() {
             const panelId = `faq-panel-${index}`;
             return (
               <article className="faq-item reveal" key={index}>
-                <h3>
+                <SubHeading>
                   <button id={triggerId} className="faq-trigger" type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpenIndex(isOpen ? null : index)}>
                     <span>{item.question}</span>
                     <span className={`faq-toggle${isOpen ? ' is-open' : ''}`} aria-hidden="true"><Plus /></span>
                   </button>
-                </h3>
+                </SubHeading>
                 <div id={panelId} className={`faq-panel${isOpen ? ' is-open' : ''}`} role="region" aria-labelledby={triggerId} aria-hidden={!isOpen}>
                   <div className="faq-panel-inner"><p>{item.answer}</p></div>
                 </div>
