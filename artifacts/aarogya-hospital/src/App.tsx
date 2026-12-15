@@ -33,6 +33,7 @@ function PageContent({ route }: { route: PageRoute }) {
           <About />
           <Services />
           <WhyChooseUs />
+          <HospitalGallery />
           <Reviews />
           <Visit />
         </>
